@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leitor de PDF · CORTEX</title>
+  <link rel="stylesheet" href="/ui/static/pdf-reader.css">
+  <script src="/ui/static/pdf-reader.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/ui/novo" aria-label="Voltar ao CORTEX">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor">
+        <circle cx="12" cy="12" r="9" stroke-dasharray="7 2"/>
+        <path d="M5.6 5.6a9 9 0 0 1 0 12.8m12.8-12.8a9 9 0 0 0 0 12.8"/>
+      </svg>
+      CORTEX
+    </a>
+  </header>
+  <main>
+    <div class="heading">
+      <div>
+        <h1>Leitor de PDF</h1>
+        <p>Toque em uma frase para ouvir a partir dela.</p>
+      </div>
+      <div class="file-control">
+        <button class="primary" id="open-pdf" type="button" aria-describedby="file-limit">Abrir PDF</button>
+        <span id="file-limit">Até 16 MB e 500 páginas</span>
+        <input id="pdf-file" type="file" accept=".pdf,application/pdf" hidden>
+      </div>
+    </div>
+    <section class="reader" aria-label="Documento">
+      <div id="document-controls" hidden>
+        <header class="document-header">
+          <h2 id="document-name"></h2>
+          <p id="document-details"></p>
+        </header>
+        <div class="controls" aria-label="Controles de leitura">
+          <div class="control-row">
+            <button class="primary" id="play" type="button">Ouvir</button>
+            <button id="stop" type="button" disabled>Parar</button>
+            <label for="voice">Voz
+              <select id="voice"></select>
+            </label>
+            <label for="speed">Velocidade
+              <select id="speed">
+                <option value="0.75">0,75×</option>
+                <option value="1" selected>1×</option>
+                <option value="1.25">1,25×</option>
+                <option value="1.5">1,5×</option>
+                <option value="2">2×</option>
+              </select>
+            </label>
+          </div>
+          <div class="control-row pagination" aria-label="Navegação entre páginas">
+            <button id="first" type="button" aria-label="Ir à página 1">«</button>
+            <button id="previous" type="button" aria-label="Página anterior">‹</button>
+            <label for="page-number">Página
+              <input id="page-number" type="number" value="1" min="1" step="1">
+            </label>
+            <span id="page-total"></span>
+            <button id="next" type="button" aria-label="Próxima página">›</button>
+          </div>
+        </div>
+      </div>
+      <p id="status" role="status">Selecione um PDF para começar.</p>
+      <audio id="reader-audio" preload="none" hidden></audio>
+      <article id="page-text" aria-label="Texto da página" hidden></article>
+    </section>
+  </main>
+</body>
+</html>
